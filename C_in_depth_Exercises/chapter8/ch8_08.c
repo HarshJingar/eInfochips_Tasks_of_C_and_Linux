@@ -1,0 +1,22 @@
+#include <stdio.h>
+int main(void)
+{
+    int a[10]={2,-3,4,-5,6,7,1,9,-10,-11};
+    int i,j,x,k=0;
+    for(i=0;i<10;i++)
+    {
+        x=a[k];
+        if(x<0)
+        {
+            for(j=k;j<9;j++)
+                a[j]=a[j+1];
+            a[9]=x;
+        }
+        else
+            k++;
+    }
+    for(i=0;i<10;i++)
+        printf("%d ",a[i]);
+    return 0;
+}
+//Output: 2 4 6 7 1 9 -3 -5 -10 -11
